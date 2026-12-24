@@ -1,33 +1,30 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { ThemeProvider } from 'next-themes'
+import Link from 'next/link'
+import { TicketIcon } from '@heroicons/react/24/outline'
+import ThemeToggle from '@/components/theme-toggle'
 import './globals.css'
-import { ThemeProvider } from '@/components/theme-provider'
-import Navbar from '@/components/Navbar'
-import Footer from '@/components/Footer'
-
-const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Party Ticketing System',
-  description: 'Book and manage party tickets with ease',
+  title: { default: 'Party Tickets', template: '%s | Party Tickets' },
+  description: 'Find events and book tickets',
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <div className="flex min-h-screen flex-col">
-            <Navbar />
-            <main className="flex-grow">
-              {children}
-            </main>
-            <Footer />
-          </div>
+      <body className="flex min-h-screen flex-col font-sans">
+        <ThemeProvider attribute="class">
+          <header className="bg-white shadow-sm dark:bg-gray-800">
+            <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+              <Link href="/" className="flex items-center gap-2 text-lg font-bold">
+                <TicketIcon className="h-7 w-7 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                Party Tickets
+              </Link>
+              <ThemeToggle />
+            </nav>
+          </header>
+          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">{children}</main>
         </ThemeProvider>
       </body>
     </html>
